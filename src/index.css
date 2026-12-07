@@ -58,13 +58,6 @@
     }
 }
 
-/* Swiper controls in the brand colour */
-.mySwiper {
-    --swiper-theme-color: oklch(var(--p));
-    --swiper-navigation-size: 22px;
-    padding-bottom: 3rem !important;
-}
-
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
         animation-duration: 0.01ms !important;

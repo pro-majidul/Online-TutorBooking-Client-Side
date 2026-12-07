@@ -37,22 +37,15 @@ const Home = () => {
 
             <WhyUs></WhyUs>
 
-            <section aria-labelledby='reviews-title' className='bg-base-200 py-20 sm:py-24'>
+            <section aria-labelledby='reviews-title' className='bg-base-200 py-20 sm:py-28'>
                 <div className='page-container'>
-                    <Reveal>
-                        <h2 id='reviews-title' className='mb-10 text-center font-display text-3xl font-bold sm:text-4xl'>What Client Says</h2>
-                    </Reveal>
-                    <Reveal delay={0.1}>
-                        <CarusolReview></CarusolReview>
-                    </Reveal>
+                    <CarusolReview></CarusolReview>
                 </div>
             </section>
 
             <TeachCta></TeachCta>
 
-            <Reveal>
-                <FAQ></FAQ>
-            </Reveal>
+            <FAQ></FAQ>
         </div>
     );
 };
