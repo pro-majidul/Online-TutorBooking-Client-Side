@@ -4,6 +4,8 @@ import { FaLanguage, FaStar } from 'react-icons/fa';
 import { FaUsersGear } from 'react-icons/fa6';
 import { GiTeacher } from 'react-icons/gi';
 import { MdReviews } from 'react-icons/md';
+import CountUp from './CountUp';
+import { Reveal } from './Reveal';
 
 const Starts = () => {
     const [totaltuturials, setTotalTutorials] = useState(0)
@@ -25,7 +27,7 @@ const Starts = () => {
 
     return (
         <section aria-label="Platform statistics" className="page-container">
-            <div className="grid grid-cols-2 overflow-hidden rounded-3xl border border-base-300 bg-base-100 lg:grid-cols-4">
+            <Reveal className="grid grid-cols-2 overflow-hidden rounded-3xl border border-base-300 bg-base-100 shadow-[0_24px_60px_-40px_rgba(28,27,58,0.35)] lg:grid-cols-4">
                 {stats.map(({ icon: Icon, value, label, stars }, i) => (
                     <div
                         key={label}
@@ -36,14 +38,14 @@ const Starts = () => {
                         </span>
                         <div>
                             <p className="flex items-center gap-1.5 font-display text-2xl font-bold leading-none sm:text-3xl">
-                                {totaltuturials ? `${value ?? 0}+` : '–'}
+                                {totaltuturials ? <><CountUp value={value ?? 0} />+</> : '–'}
                                 {stars && <FaStar size={16} className="text-warning" aria-hidden="true" />}
                             </p>
                             <p className="mt-1.5 text-sm capitalize text-base-content/65">{label}</p>
                         </div>
                     </div>
                 ))}
-            </div>
+            </Reveal>
         </section>
     );
 };
