@@ -4,6 +4,7 @@ import useUsers from '../hooks/useUsers';
 import { Link } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import useSecureAxios from '../hooks/useSecureAxios';
+import Spinner from '../components/Spinner';
 
 const MyTutorials = () => {
     const { user, loader } = useUsers()
@@ -14,25 +15,27 @@ const MyTutorials = () => {
 
 
     useEffect(() => {
+        if (!user?.email) return;
 
-        const myitems = () => {
-            try {
+        // Ignore a late response if the user changes or the page unmounts
+        let ignore = false;
 
-                axiosSecure.get(`/tutor/${user?.email}`)
-                    .then(res => {
-                        setData(res.data)
-                        setLoader(false)
-                    })
-            } catch {
-                setLoader(false)
-            }
-        }
+        axiosSecure.get(`/tutor/${user.email}`)
+            .then(res => {
+                if (!ignore) setData(res.data)
+            })
+            .catch(error => {
+                if (!ignore) toast.error('Could not load your tutorials. Please try again.')
+                console.error('Error fetching tutorials:', error);
+            })
+            .finally(() => {
+                if (!ignore) setLoader(false)
+            })
 
         return () => {
-            user?.email && myitems()
+            ignore = true;
         }
-
-    }, [user.email])
+    }, [user?.email])
 
 
 
@@ -69,48 +72,47 @@ const MyTutorials = () => {
 
 
     if (loader || loaderer) {
-        return <div className='flex items-center justify-center min-h-screen'>
-            <div className="w-16 h-16 border-4 border-dashed rounded-full animate-spin dark:border-violet-600"></div>
-        </div>
+        return <Spinner />
     }
     //  console.log(data);
     return (
-        <>
+        <div className='page-container py-12 sm:py-16'>
+            <h1 className="page-title">My Tutorials</h1>
+            <p className="page-lead">Tutorials you have published. Update the details or remove a listing.</p>
             {
-                data.length > 0 ? <div className='grid grid-cols-1 w-full mx-auto max-w-7xl px-10  py-5 pt-28 sm:grid-cols-2 md:grid-cols-3 g gap-5'>
-                    {data.map(items => <div key={items._id} className="flex border-2 transition hover:scale-105 flex-col max-w-md p-6 rounded-md ">
-                        <img
-                            src={items.photo}
-                            alt=""
-                            className="flex-shrink-0 object-cover h-32 rounded-sm sm:h-64 dark:bg-gray-500 aspect-square"
-                        />
-                        <div className="mt-2 space-y-2 flex-grow">
-                            <h2 className="text-xl font-semibold">Name : {items.name}</h2>
-                            <span className="block pb-2 text-xl font-semibold dark:text-gray-600">
-                                Language : {items.language}
-                            </span>
-                            <p>Descriptions : {items.description}</p>
+                data.length > 0 ? <div className='mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3'>
+                    {data.map(items => <article key={items._id} className="flex flex-col overflow-hidden rounded-2xl border border-base-300 bg-base-100">
+                        <div className="relative aspect-[4/3] bg-base-200">
+                            <img
+                                src={items.photo}
+                                alt=""
+                                className="h-full w-full object-cover"
+                            />
+                            <span className="absolute left-3 top-3 rounded-full bg-base-100/90 px-3 py-1 text-xs font-semibold backdrop-blur">{items.language}</span>
                         </div>
-                        <div className="flex items-center justify-between">
-                            <p className="text-md font-semibold">Price : ${items.price}</p>
-                            <p className="text-md font-semibold">Review : {items.review}</p>
-                        </div>
-                        <div className="flex justify-between mt-auto pt-4">
-                            <Link to={`/update/${items._id}`}>
-                                <button className="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600">
+                        <div className="flex flex-1 flex-col p-5">
+                            <h2 className="font-display text-lg font-semibold">{items.name}</h2>
+                            <p className="mt-2 flex-1 text-sm leading-relaxed text-base-content/70">{items.description}</p>
+                            <div className="mt-4 flex items-center gap-5 text-sm">
+                                <span><span className="text-base-content/60">Price </span><span className="font-semibold">${items.price}</span></span>
+                                <span><span className="text-base-content/60">Review </span><span className="font-semibold">{items.review}</span></span>
+                            </div>
+                            <div className="mt-5 flex gap-3 border-t border-base-300 pt-4">
+                                <Link to={`/update/${items._id}`} className="btn btn-primary btn-sm flex-1">
                                     Update
+                                </Link>
+                                <button onClick={() => handleDelete(items._id)} className="btn btn-sm flex-1 border-base-300 bg-base-100 text-error hover:border-error hover:bg-error hover:text-white">
+                                    Delete
                                 </button>
-                            </Link>
-
-                            <button onClick={() => handleDelete(items._id)} className="px-4 py-2 bg-gray-200 text-gray-800 hover:text-white rounded hover:bg-gray-700">
-                                Delete
-                            </button>
-
+                            </div>
                         </div>
-                    </div>)}
-                </div> : <p className='text-center py-5 pt-28 md:text-3xl text-xl font-bold'>You Dont have added any item</p>
+                    </article>)}
+                </div> : <div className='mt-12 rounded-3xl border border-dashed border-base-300 p-12 text-center'>
+                    <p className='font-display text-xl font-semibold'>You haven’t added any tutorials yet</p>
+                    <Link to='/add-tutorial' className='btn btn-primary mt-6'>Add Tutorials</Link>
+                </div>
             }
-        </>
+        </div>
     );
 };
 

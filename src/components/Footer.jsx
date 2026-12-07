@@ -3,84 +3,60 @@ import { FaFacebook, FaTwitter } from 'react-icons/fa';
 import { GiTeacher } from 'react-icons/gi';
 import { GrInstagram } from 'react-icons/gr';
 
+const columns = [
+    { title: 'Product', items: ['Features', 'Integrations', 'Pricing', 'FAQ'] },
+    { title: 'Company', items: ['Privacy', 'Terms of Service'] },
+    { title: 'Developers', items: ['Public API', 'Documentation', 'Guides'] },
+];
+
 const Footer = () => {
     return (
-        <footer className=" divide-y bg-purple-100 ">
-            <div className="container flex flex-col justify-between py-10 mx-auto space-y-8 lg:flex-row lg:space-y-0 md:px-10 px-2 max-w-7xl">
-                <div className="lg:w-1/3">
-                    <p className="flex justify-center space-x-3 lg:justify-start">
-                        <span className="self-center text-2xl text-black flex gap-1 md:text-3xl font-semibold"> <GiTeacher size={32} />Online Tutors</span>
+        <footer className="mt-16 bg-[#1C1B3A] text-white dark:bg-base-200">
+            <div className="page-container grid gap-12 py-14 lg:grid-cols-[1.2fr_2fr]">
+                <div>
+                    <p className="flex items-center gap-2 font-display text-2xl font-bold">
+                        <span className='grid h-9 w-9 place-items-center rounded-xl bg-secondary text-secondary-content'>
+                            <GiTeacher size={20} aria-hidden="true" />
+                        </span>
+                        Online Tutors
                     </p>
-                    <p className="mt-4 text-black">
+                    <address className="mt-5 not-italic leading-relaxed text-white/70">
                         Language Connect Co.<br />
                         1234 Elm Street, Suite 567<br />
                         Los Angeles, CA 90001<br />
                         United States<br />
                         Email: support@languageconnect.com<br />
                         Phone: +1 (555) 123-4567
-                    </p>
+                    </address>
                 </div>
-                <div className="grid grid-cols-2 text-sm gap-x-3 gap-y-8 lg:w-2/3 sm:grid-cols-4">
-                    <div className="space-y-3">
-                        <h3 className="tracking-wide uppercase dark:text-gray-900">Product</h3>
-                        <ul className="space-y-1 text-black">
-                            <li>
-                                <p className='hover:text-purple-500 hover:underline' >Features</p>
-                            </li>
-                            <li>
-                                <p className='hover:text-purple-500 hover:underline' >Integrations</p>
-                            </li>
-                            <li>
-                                <p className='hover:text-purple-500 hover:underline' >Pricing</p>
-                            </li>
-                            <li>
-                                <p className='hover:text-purple-500 hover:underline' >FAQ</p>
-                            </li>
-                        </ul>
-                    </div>
-                    <div className="space-y-3">
-                        <h3 className="tracking-wide uppercase dark:text-gray-900">Company</h3>
-                        <ul className="space-y-1 text-black">
-                            <li>
-                                <p className='hover:text-purple-500 hover:underline' >Privacy</p>
-                            </li>
-                            <li>
-                                <p className='hover:text-purple-500 hover:underline' >Terms of Service</p>
-                            </li>
-                        </ul>
-                    </div>
-                    <div className="space-y-3">
-                        <h3 className="uppercase dark:text-gray-900">Developers</h3>
-                        <ul className="space-y-1 text-black">
-                            <li>
-                                <p className='hover:text-purple-500 hover:underline' >Public API</p>
-                            </li>
-                            <li>
-                                <p className='hover:text-purple-500 hover:underline' >Documentation</p>
-                            </li>
-                            <li>
-                                <p className='hover:text-purple-500 hover:underline' >Guides</p>
-                            </li>
-                        </ul>
-                    </div>
-                    <div className="space-y-3">
-                        <div className="uppercase dark:text-gray-900">Social media</div>
-                        <div className="flex justify-start space-x-3">
-                            <p title="Facebook" className="flex items-center p-1">
-                                <FaFacebook size={24} color='blue' />
-                            </p>
-                            <p title="Twitter" className="flex items-center p-1">
-                                <FaTwitter size={24} color='skyblue' />
-                            </p>
-                            <p title="Instagram" className="flex items-center p-1">
-                                <GrInstagram size={24} color='red' />
-
-                            </p>
+                <div className="grid grid-cols-2 gap-8 text-sm sm:grid-cols-4">
+                    {columns.map(col => (
+                        <div key={col.title}>
+                            <h3 className="font-sans text-sm font-semibold text-white">{col.title}</h3>
+                            <ul className="mt-4 space-y-2.5 text-white/65">
+                                {col.items.map(item => <li key={item}>{item}</li>)}
+                            </ul>
+                        </div>
+                    ))}
+                    <div>
+                        <h3 className="font-sans text-sm font-semibold text-white">Social media</h3>
+                        <div className="mt-4 flex gap-2 text-white/80">
+                            <span title="Facebook" className="grid h-9 w-9 place-items-center rounded-full border border-white/20">
+                                <FaFacebook size={16} aria-hidden="true" /><span className="sr-only">Facebook</span>
+                            </span>
+                            <span title="Twitter" className="grid h-9 w-9 place-items-center rounded-full border border-white/20">
+                                <FaTwitter size={16} aria-hidden="true" /><span className="sr-only">Twitter</span>
+                            </span>
+                            <span title="Instagram" className="grid h-9 w-9 place-items-center rounded-full border border-white/20">
+                                <GrInstagram size={15} aria-hidden="true" /><span className="sr-only">Instagram</span>
+                            </span>
                         </div>
                     </div>
                 </div>
             </div>
-            <div className="py-6 text-sm text-center dark:text-gray-600">© 1968 Company Co. All rights reserved.</div>
+            <div className="border-t border-white/10">
+                <p className="page-container py-6 text-sm text-white/55">© {new Date().getFullYear()} Online Tutors. All rights reserved.</p>
+            </div>
         </footer>
     );
 };

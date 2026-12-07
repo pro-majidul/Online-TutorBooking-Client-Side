@@ -7,34 +7,27 @@ import CarusolReview from '../components/CarusolReview';
 
 const Home = () => {
     return (
-        <div className=''>
-            <div className='bg-[#ff7aac] w-full'>
-
+        <div className='space-y-20 sm:space-y-28'>
+            <div className='overflow-x-clip bg-base-200'>
                 <Banner></Banner>
             </div>
-            <main className='md:space-y-10 md:mb-5 min-h-[calc(100vh-300px)] w-11/12 max-w-7xl mx-auto '>
-                <Starts></Starts>
-                <div className='shadow-lg'>
-                    <div >
-                        <h3 className='my-5 py-5 text-center text-xl md:text-3xl font-medium  md:font-bold'>Languages</h3>
 
-                    </div>
-                    <Languages></Languages>
-                </div>
-                <div className='my-5 shadow-md'>
-                    <div>
-                        <h3 className='my-5 py-5 text-center text-xl md:text-3xl font-medium  md:font-bold'>What Client Says</h3>
-                    </div>
+            <Starts></Starts>
+
+            <section id='languages' aria-labelledby='languages-title' className='page-container scroll-mt-24'>
+                <h2 id='languages-title' className='font-display text-3xl font-bold sm:text-4xl'>Languages</h2>
+                <p className='mt-2 mb-8 max-w-xl text-base-content/65'>Pick a language to see every tutor who teaches it.</p>
+                <Languages></Languages>
+            </section>
+
+            <section aria-labelledby='reviews-title' className='bg-base-200 py-16 sm:py-20'>
+                <div className='page-container'>
+                    <h2 id='reviews-title' className='mb-8 text-center font-display text-3xl font-bold sm:text-4xl'>What Client Says</h2>
                     <CarusolReview></CarusolReview>
                 </div>
-                <div className='mt-5 md:mb-10 md:pb-10 '>
-                    <FAQ></FAQ>
-                </div>
+            </section>
 
-
-            </main>
-
-
+            <FAQ></FAQ>
         </div>
     );
 };

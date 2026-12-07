@@ -17,7 +17,7 @@ import Review from './Review'
 
 const CarusolReview = () => {
     return (
-        <div className='container md:px-6 py-10 mx-auto'>
+        <div>
             <Swiper
                 spaceBetween={30}
                 centeredSlides={true}

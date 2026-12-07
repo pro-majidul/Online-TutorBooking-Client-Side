@@ -4,6 +4,8 @@ import { useLoaderData, useNavigate, useParams } from "react-router-dom";
 import { toast } from "react-toastify";
 import useSecureAxios from "../hooks/useSecureAxios";
 import axios from "axios";
+import { FaStar } from "react-icons/fa";
+import Spinner from "../components/Spinner";
 
 const TutorDetails = () => {
     const { user } = useUsers()
@@ -65,33 +67,36 @@ const TutorDetails = () => {
 
 
     if (loader) {
-        return <div className='flex items-center justify-center min-h-screen'>
-            <div className="w-16 h-16 border-4 border-dashed rounded-full animate-spin dark:border-violet-600"></div>
-        </div>
+        return <Spinner />
     }
     return (
-        <section >
-            <div className="container max-w-6xl p-6 pt-32 mx-auto ">
-                <div className="block max-w-sm gap-3 mx-auto sm:max-w-full group hover:no-underline focus:no-underline lg:grid lg:grid-cols-12 dark:bg-gray-50">
-                    <div className=" w-full h-64 rounded sm:h-96 lg:col-span-7 dark:bg-gray-500">
-                        <img src={datas.photo} alt="" className="h-full w-full" />
-                    </div>
-                    <div className="p-6 space-y-4 lg:col-span-5 text-black">
-                        <h3 className="text-xl font-semibold sm:text-2xl">Name : {datas.name}</h3>
-                        <span className="text-xl md:text-2xl dark:text-gray-600">Language : {datas.language}</span>
-                        <p><span>DesCriptions </span> {datas.description}</p>
-
-                        <div className="md:flex  justify-between items-center">
-                            <p className="font-medium">Price : ${datas.price}</p>
-
-                            <p className="font-medium">Review {datas.review}</p>
-                        </div>
-
-                        <button onClick={handelBooked} className="btn my-3 py-3 hover:btn-accent btn-neutral">Book</button>
-
-                    </div>
+        <section className="page-container py-12 sm:py-16">
+            <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
+                <div className="overflow-hidden rounded-3xl bg-base-200 lg:col-span-7">
+                    <img src={datas.photo} alt={datas.name ? `${datas.name}, ${datas.language} tutor` : ''} className="aspect-[4/3] h-full w-full object-cover" />
                 </div>
+                <div className="flex flex-col lg:col-span-5">
+                    <span className="badge badge-lg w-fit border-0 bg-primary/10 font-medium text-primary">{datas.language}</span>
+                    <h1 className="mt-4 font-display text-3xl font-bold leading-tight sm:text-4xl">{datas.name}</h1>
 
+                    <h2 className="mt-8 font-sans text-sm font-semibold text-base-content/60">Description</h2>
+                    <p className="mt-2 leading-relaxed text-base-content/80">{datas.description}</p>
+
+                    <dl className="mt-8 grid grid-cols-2 overflow-hidden rounded-2xl border border-base-300">
+                        <div className="p-5">
+                            <dt className="text-sm text-base-content/60">Price</dt>
+                            <dd className="mt-1 font-display text-2xl font-bold">${datas.price}</dd>
+                        </div>
+                        <div className="border-l border-base-300 p-5">
+                            <dt className="text-sm text-base-content/60">Review</dt>
+                            <dd className="mt-1 flex items-center gap-1.5 font-display text-2xl font-bold">
+                                <FaStar className="text-lg text-warning" aria-hidden="true" />{datas.review}
+                            </dd>
+                        </div>
+                    </dl>
+
+                    <button onClick={handelBooked} className="btn btn-primary btn-lg mt-8 w-full sm:w-auto sm:self-start sm:px-12">Book</button>
+                </div>
             </div>
         </section>
     );

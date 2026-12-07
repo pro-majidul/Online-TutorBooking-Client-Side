@@ -14,88 +14,67 @@ const Support = () => {
         setMessage('');
     };
 
-    return (
-        <section className="bg-purple-50 md:pt-28 pt-28 pb-16" id="support">
-            <div className="container mx-auto px-4">
-                <h2 className="text-4xl font-bold text-black text-center  mb-8">Support & Contact</h2>
+    const channels = [
+        {
+            title: 'Email Support',
+            text: 'For any queries, feel free to send us an email. We aim to respond within 24 hours.',
+            links: [{ label: 'majidul123tub@gmail.com', href: 'mailto:majidul123tub@gmail.com' }],
+        },
+        {
+            title: 'Phone Support',
+            text: 'For urgent inquiries, you can reach us by phone. Our support team is available Monday to Friday, 9 AM to 5 PM.',
+            links: [{ label: '+1 01746637704', href: 'tel:+00801746637704' }],
+        },
+        {
+            title: 'Social Media',
+            text: 'You can also reach us via our social media platforms for support and updates.',
+            links: [
+                { label: 'LinkedIn', href: 'https://www.linkedin.com/in/yourprofile/', external: true },
+                { label: 'Twitter', href: 'https://twitter.com/yourprofile', external: true },
+            ],
+        },
+    ];
 
-                <p className="text-center text-lg text-black mb-10">
+    return (
+        <section className="bg-base-200 py-12 sm:py-16" id="support">
+            <div className="page-container">
+                <h1 className="page-title">Support & Contact</h1>
+                <p className="page-lead">
                     Need help or have a question? We are here to assist you! Feel free to reach out through any of the following methods.
                 </p>
 
                 {/* Contact Options */}
-                <div className="flex flex-wrap justify-center gap-12 mb-16">
-                    {/* Email Support */}
-                    <Fade direction='left' triggerOnce>
-                        <div className="flex flex-col items-center text-center max-w-xs mx-auto">
-                            <h3 className="text-xl font-semibold text-black mb-4">Email Support</h3>
-                            <p className="text-black mb-4">
-                                For any queries, feel free to send us an email. We aim to respond within 24 hours.
-                            </p>
-                            <a
-                                href="mailto:majidul123tub@gmail.com"
-                                className="text-indigo-600 font-semibold hover:underline"
-                            >
-                                majidul123tub@gmail.com
-                            </a>
-                        </div>
-                    </Fade>
-
-                    {/* Phone Support */}
-                    <Fade direction='top' triggerOnce>
-                        <div className="flex flex-col items-center text-center max-w-xs mx-auto">
-                            <h3 className="text-xl font-semibold text-black mb-4">Phone Support</h3>
-                            <p className="text-black mb-4">
-                                For urgent inquiries, you can reach us by phone. Our support team is available Monday to Friday, 9 AM to 5 PM.
-                            </p>
-                            <a
-                                href="tel:+00801746637704"
-                                className="text-indigo-600 font-semibold hover:underline"
-                            >
-                                +1 01746637704
-                            </a>
-                        </div>
-                    </Fade>
-
-                    {/* Social Media Support */}
-                    <Fade direction='right' triggerOnce>
-                        <div className="flex flex-col items-center text-center max-w-xs mx-auto">
-                            <h3 className="text-xl text-black font-semibold  mb-4">Social Media</h3>
-                            <p className="text-black mb-4">
-                                You can also reach us via our social media platforms for support and updates.
-                            </p>
-                            <div className="flex gap-6">
-                                <a
-                                    href="https://www.linkedin.com/in/yourprofile/"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="text-indigo-600 font-semibold hover:underline"
-                                >
-                                    LinkedIn
-                                </a>
-                                <a
-                                    href="https://twitter.com/yourprofile"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="text-indigo-600 font-semibold hover:underline"
-                                >
-                                    Twitter
-                                </a>
+                <div className="mt-10 grid gap-4 md:grid-cols-3">
+                    {channels.map(({ title, text, links }) => (
+                        <div key={title} className="flex flex-col rounded-2xl border border-base-300 bg-base-100 p-6">
+                            <h2 className="font-display text-xl font-semibold">{title}</h2>
+                            <p className="mt-2 flex-1 leading-relaxed text-base-content/70">{text}</p>
+                            <div className="mt-5 flex flex-wrap gap-x-5 gap-y-1">
+                                {links.map(l => (
+                                    <a
+                                        key={l.label}
+                                        href={l.href}
+                                        {...(l.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                                        className="break-all font-semibold text-primary underline-offset-4 hover:underline"
+                                    >
+                                        {l.label}
+                                    </a>
+                                ))}
                             </div>
                         </div>
-                    </Fade>
+                    ))}
                 </div>
 
                 {/* Contact Form */}
-                <Fade direction='left' triggerOnce>
-                    <div className="bg-white p-8 rounded-lg shadow-lg max-w-lg mx-auto">
-                        <h3 className="text-2xl font-semibold text-gray-900 mb-6">Send Us a Message</h3>
-                        <p className="text-gray-900 mb-6">
+                <Fade direction='up' triggerOnce>
+                    <div className="panel mx-auto mt-12 max-w-2xl">
+                        <h2 className="font-display text-2xl font-bold">Send Us a Message</h2>
+                        <p className="mt-2 text-base-content/70">
                             If you have any questions, feel free to send us a detailed message, and we will get back to you as soon as possible.
                         </p>
-                        <form onSubmit={handleSubmit}>
-                            <div className="mb-4">
-                                <label htmlFor="email" className="block text-sm font-semibold text-gray-700">
+                        <form onSubmit={handleSubmit} className="mt-8 space-y-5">
+                            <div>
+                                <label htmlFor="email" className="field-label">
                                     Your Email
                                 </label>
                                 <input
@@ -104,13 +83,14 @@ const Support = () => {
                                     name="email"
                                     value={email}
                                     onChange={(e) => setEmail(e.target.value)}
-                                    className="w-full px-4 py-2 mt-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                                    autoComplete="email"
+                                    className="field"
                                     required
                                 />
                             </div>
 
-                            <div className="mb-4">
-                                <label htmlFor="message" className="block text-sm font-semibold text-gray-700">
+                            <div>
+                                <label htmlFor="message" className="field-label">
                                     Your Message
                                 </label>
                                 <textarea
@@ -118,22 +98,19 @@ const Support = () => {
                                     name="message"
                                     value={message}
                                     onChange={(e) => setMessage(e.target.value)}
-                                    className="w-full px-4 py-2 mt-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                                    className="field resize-y"
                                     rows="5"
                                     required
                                 />
                             </div>
 
-                            <button
-                                type="submit"
-                                className="w-full bg-indigo-600 text-white py-2 px-4 rounded-lg hover:bg-indigo-700"
-                            >
+                            <button type="submit" className="btn btn-primary w-full">
                                 Send Message
                             </button>
                         </form>
 
                         {status && (
-                            <p className="mt-4 text-center text-green-600 font-semibold">{status}</p>
+                            <p role="status" className="mt-4 rounded-xl bg-success/10 px-4 py-3 text-center font-medium text-success">{status}</p>
                         )}
                     </div>
                 </Fade>

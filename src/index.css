@@ -2,6 +2,74 @@
 @tailwind components;
 @tailwind utilities;
 
-body{
-    background-color: '#f0f0fb';
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+        @apply bg-base-100 font-sans text-base-content;
+        text-rendering: optimizeLegibility;
+    }
+
+    h1, h2, h3, h4 {
+        @apply font-display tracking-tight;
+    }
+
+    :focus-visible {
+        @apply outline outline-2 outline-offset-2 outline-primary;
+    }
+}
+
+@layer components {
+    /* Shared page width + gutters */
+    .page-container {
+        @apply w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+    }
+
+    /* Page intro block used at the top of inner pages */
+    .page-title {
+        @apply font-display text-3xl sm:text-4xl font-bold leading-tight;
+    }
+
+    .page-lead {
+        @apply mt-2 max-w-2xl text-base sm:text-lg text-base-content/70;
+    }
+
+    /* Form fields */
+    .field-label {
+        @apply mb-1.5 block text-sm font-medium text-base-content/80;
+    }
+
+    .field {
+        @apply w-full rounded-xl border border-base-300 bg-base-100 px-4 py-3 text-base-content
+            placeholder:text-base-content/40 transition-colors
+            focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/15;
+    }
+
+    .field[readonly] {
+        @apply bg-base-200 text-base-content/70 cursor-not-allowed;
+    }
+
+    /* Surface for forms and panels */
+    .panel {
+        @apply rounded-3xl border border-base-300 bg-base-100 p-6 sm:p-10;
+    }
+}
+
+/* Swiper controls in the brand colour */
+.mySwiper {
+    --swiper-theme-color: oklch(var(--p));
+    --swiper-navigation-size: 22px;
+    padding-bottom: 3rem !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
 }

@@ -54,68 +54,56 @@ const ContactUs = () => {
             );
     };
 
+    const contactRows = [
+        { icon: FaLocationDot, label: 'Rangpur , Dhaka , Bangladesh' },
+        { icon: FaWhatsapp, label: '01746637704', href: 'https://wa.me/8801746637704', external: true },
+        { icon: TbPhoneCall, label: '+08 01746637704', href: 'tel:+8801746637704' },
+        { icon: MdEmail, label: 'majidul123tub@gmail.com', href: 'https://mail.google.com/mail/?view=cm&fs=1&to=majidul123tub@gmail.com', external: true },
+    ];
+
     return (
-        <section id='contact' className="py-6 pt-28 bg-purple-50">
-            <h2 className="text-4xl font-bold text-center text-black mb-8">Contact Us</h2>
-            <div className="grid max-w-6xl grid-cols-1  px-6 mx-auto lg:px-8 md:grid-cols-2 md:divide-x">
-                <Fade direction='left' triggerOnce>
-                    <div className="py-6 md:py-0 md:px-6">
-                        <h1 className="text-4xl font-bold text-black">Let’s Discuss Your Project</h1>
-                        <p className="pt-2 pb-4 text-gray-900"> I am available for inquiries, collaborations, and consultations. Feel free to get in touch with me through any of the following methods.</p>
-                        <div className="space-y-4">
-                            <div className="flex items-center gap-3">
-                                <p className='border p-3 rounded-full hover:border-orange-400'>
-                                    <FaLocationDot size={16} />
-                                </p>
-                                <span className='text-gray-900 hover:text-orange-300'>Rangpur , Dhaka , Bangladesh</span>
-                            </div>
-                            <div className="flex items-center gap-3">
-                                <p className='border p-3 rounded-full hover:border-orange-400'>
-                                    <FaWhatsapp size={16} />
-                                </p>
-                                <a
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    href="https://wa.me/8801746637704" className='text-gray-900 text-xl hover:text-orange-300'> 01746637704</a>
-                            </div>
-                            <div className="flex items-center gap-3">
-                                <p className='border p-3 rounded-full hover:border-orange-400'>
-                                    <TbPhoneCall size={16} />
-                                </p>
-                                <a href="tel:+8801746637704" className='text-gray-900 text-xl hover:text-orange-300'>+08 01746637704</a>
-                            </div>
-                            <div className="flex items-center gap-3">
-                                <p className='border p-3 rounded-full hover:border-orange-400'> <MdEmail size={16} /></p>
-                                <a
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    href="https://mail.google.com/mail/?view=cm&fs=1&to=majidul123tub@gmail.com" className='text-gray-900 md:text-xl hover:text-orange-300'>majidul123tub@gamil.com</a>
-                            </div>
+        <section id='contact' className="bg-base-200 py-12 sm:py-16">
+            <div className="page-container">
+                <h1 className="page-title">Contact Us</h1>
+                <div className="mt-10 grid gap-10 lg:grid-cols-2 lg:gap-16">
+                    <Fade direction='up' triggerOnce>
+                        <div>
+                            <h2 className="font-display text-2xl font-bold sm:text-3xl">Let’s Discuss Your Project</h2>
+                            <p className="mt-3 max-w-md leading-relaxed text-base-content/70">I am available for inquiries, collaborations, and consultations. Feel free to get in touch with me through any of the following methods.</p>
+                            <ul className="mt-8 space-y-3">
+                                {contactRows.map(({ icon: Icon, label, href, external }) => (
+                                    <li key={label} className="flex items-center gap-4">
+                                        <span className='grid h-11 w-11 shrink-0 place-items-center rounded-full bg-base-100 text-primary'>
+                                            <Icon size={18} aria-hidden="true" />
+                                        </span>
+                                        {href
+                                            ? <a href={href} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className='break-all font-medium hover:text-primary'>{label}</a>
+                                            : <span className='font-medium'>{label}</span>}
+                                    </li>
+                                ))}
+                            </ul>
                         </div>
-                    </div>
-                </Fade>
+                    </Fade>
 
-                <Fade direction='right' triggerOnce>
-                    <form ref={form} onSubmit={sendEmail} className="container w-full max-w-xl md:p-8 mx-auto space-y-6 rounded-md shadow ">
-                        <p className="text-4xl text-black font-bold">Send me A message</p>
-                        <div>
-                            <label className="block text-black mb-1 ml-1">Name</label>
-                            <input type="text" name='from_name' placeholder="Your name" required className="block w-full p-2 text-white rounded focus:outline-none focus:ring focus:ring-opacity-25 focus:dark:ring-violet-600 dark:bg-[#101624]" />
-                        </div>
-                        <div>
-                            <label className="block text-black mb-1 ml-1">Email</label>
-                            <input name='from_email' type="email" placeholder="Your email" required className="block w-full p-2 text-white rounded focus:outline-none focus:ring focus:ring-opacity-25 focus:dark:ring-violet-600 dark:bg-[#101624]" />
-                        </div>
-                        <div>
-                            <label className="block text-black mb-1 ml-1">Message</label>
-                            <textarea id="message" type="text" name='message' placeholder="Message..." className="block w-full text-white p-2 rounded autoexpand focus:outline-none focus:ring focus:ring-opacity-25 focus:dark:ring-violet-600 dark:bg-[#101624]"></textarea>
-                        </div>
-                        <div>
-                            <button type="submit" className='px-6 py-2 text-black font-semibold rounded-lg hover:bg-green-300 bg-green-500 transition-all duration-300 hover:text-orange-400 cursor-pointer'>Send Message</button>
-                        </div>
-                    </form>
-                </Fade>
-
+                    <Fade direction='up' triggerOnce delay={100}>
+                        <form ref={form} onSubmit={sendEmail} className="panel space-y-5">
+                            <h2 className="font-display text-2xl font-bold">Send me A message</h2>
+                            <div>
+                                <label htmlFor="from_name" className="field-label">Name</label>
+                                <input id="from_name" type="text" name='from_name' placeholder="Your name" required autoComplete="name" className="field" />
+                            </div>
+                            <div>
+                                <label htmlFor="from_email" className="field-label">Email</label>
+                                <input id="from_email" name='from_email' type="email" placeholder="Your email" required autoComplete="email" className="field" />
+                            </div>
+                            <div>
+                                <label htmlFor="message" className="field-label">Message</label>
+                                <textarea id="message" rows="5" name='message' placeholder="Message..." className="field resize-y"></textarea>
+                            </div>
+                            <button type="submit" className='btn btn-primary w-full sm:w-auto sm:px-8'>Send Message</button>
+                        </form>
+                    </Fade>
+                </div>
             </div>
         </section>
     );

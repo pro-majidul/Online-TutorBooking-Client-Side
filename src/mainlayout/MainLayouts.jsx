@@ -5,16 +5,12 @@ import Navbar from '../components/Navbar';
 
 const MainLayouts = () => {
     return (
-        <div className=''>
-            <nav>
-                <Navbar></Navbar>
-            </nav>
-            <main>
+        <div className='flex min-h-screen flex-col'>
+            <Navbar></Navbar>
+            <main className='flex-1'>
                 <Outlet></Outlet>
             </main>
-            <footer>
-                <Footer></Footer>
-            </footer>
+            <Footer></Footer>
         </div>
     );
 };

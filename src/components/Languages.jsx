@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { FaChevronRight } from 'react-icons/fa';
-// import { LiaFlagUsaSolid } from 'react-icons/lia';
 import { Link } from 'react-router-dom';
+import Spinner from './Spinner';
 
 const Languages = () => {
     const [languages, setLanguages] = useState([]);
@@ -19,30 +19,27 @@ const Languages = () => {
     }, [])
 
     if (loader) {
-        return <div className='flex items-center justify-center min-h-screen'>
-            <div className="w-16 h-16 border-4 border-dashed rounded-full animate-spin dark:border-violet-600"></div>
-        </div>
+        return <Spinner className='min-h-[240px]' />
     }
     return (
-        <section className="p-4 my-6 md:p-8">
-            <div className="container grid grid-cols-1 gap-6 m-4 mx-auto md:m-0 md:grid-cols-2 xl:grid-cols-3">
-                {
-                    languages.map(language => <Link key={language._id} to={`/find-tutors/${language.language}`}>
-                        <div className="flex overflow-hidden rounded-lg md:p-6 p-4 transition hover:scale-x-105 hover:bg-purple-500 border dark:bg-gray-50 dark:text-gray-800 h-32">
-                            <div className="flex items-center justify-center px-4">
-                                <img className='w-10' src={language.img} />
-
-                            </div>
-                            <div className="flex items-center justify-between flex-1 p-3">
-                                <p className="md:text-2xl font-semibold">{language.language} Tutors</p>
-                                <p><FaChevronRight /></p>
-                            </div>
-                        </div>
-                    </Link>)
-                }
-
-            </div>
-        </section>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {
+                languages.map(language => <Link
+                    key={language._id}
+                    to={`/find-tutors/${language.language}`}
+                    className="group flex items-center gap-4 rounded-2xl border border-base-300 bg-base-100 p-4 transition-colors hover:border-primary hover:bg-primary/5"
+                >
+                    <span className="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-base-200">
+                        <img className='w-9' src={language.img} alt="" />
+                    </span>
+                    <span className="flex-1">
+                        <span className="block font-display text-lg font-semibold">{language.language}</span>
+                        <span className="block text-sm text-base-content/60">{language.language} Tutors</span>
+                    </span>
+                    <FaChevronRight className="text-base-content/40 transition group-hover:translate-x-1 group-hover:text-primary" aria-hidden="true" />
+                </Link>)
+            }
+        </div>
     );
 };
 

@@ -16,52 +16,33 @@ const Starts = () => {
             })
     }, [])
 
-
+    const stats = [
+        { icon: GiTeacher, value: totaltuturials?.totaltutorial, label: 'Tutors Count' },
+        { icon: MdReviews, value: totaltuturials && totaltuturials?.totalReview[0]?.total, label: 'Review Counts', stars: true },
+        { icon: FaLanguage, value: totaltuturials.totalLanguage, label: 'Language Count' },
+        { icon: FaUsersGear, value: totaltuturials.usercount, label: "User's Count" },
+    ]
 
     return (
-        <section className="p-6 my-6 ">
-            <div className="container grid grid-cols-1 gap-6 mx-auto sm:grid-cols-2 xl:grid-cols-4">
-                <div className="flex transition hover:-translate-y-1 hover:bg-purple-800 hover:text-white p-4 space-x-4 rounded-lg md:space-x-6 dark:bg-gray-50 bg-base-200 dark:text-gray-800">
-                    <div className="flex justify-center p-2 align-middle rounded-lg sm:p-4 dark:bg-violet-600">
-                        <GiTeacher size={40} color='white' />
+        <section aria-label="Platform statistics" className="page-container">
+            <div className="grid grid-cols-2 overflow-hidden rounded-3xl border border-base-300 bg-base-100 lg:grid-cols-4">
+                {stats.map(({ icon: Icon, value, label, stars }, i) => (
+                    <div
+                        key={label}
+                        className={`flex items-center gap-4 p-5 sm:p-7 ${i % 2 === 1 ? 'border-l' : ''} ${i > 1 ? 'border-t lg:border-t-0' : ''} ${i === 2 ? 'lg:border-l' : ''} border-base-300`}
+                    >
+                        <span className="hidden h-12 w-12 shrink-0 place-items-center rounded-2xl bg-primary/10 text-primary sm:grid">
+                            <Icon size={24} aria-hidden="true" />
+                        </span>
+                        <div>
+                            <p className="flex items-center gap-1.5 font-display text-2xl font-bold leading-none sm:text-3xl">
+                                {totaltuturials ? `${value ?? 0}+` : '–'}
+                                {stars && <FaStar size={16} className="text-warning" aria-hidden="true" />}
+                            </p>
+                            <p className="mt-1.5 text-sm capitalize text-base-content/65">{label}</p>
+                        </div>
                     </div>
-                    <div className="flex flex-col justify-center align-middle">
-                        <p className="text-3xl font-semibold leading-none">{totaltuturials?.totaltutorial}+ </p>
-                        <p className="capitalize">Tutors Count</p>
-                    </div>
-                </div>
-                <div className="flex transition hover:-translate-y-1 hover:bg-purple-800 hover:text-white p-4 space-x-4 rounded-lg md:space-x-6 dark:bg-gray-50 bg-base-200 dark:text-gray-800">
-                    <div className="flex justify-center p-2 align-middle rounded-lg sm:p-4 dark:bg-violet-600">
-                        <MdReviews size={40} color='white' />
-                    </div>
-                    <div className="flex flex-col justify-center align-middle">
-                        <p className="text-3xl font-semibold flex items-center gap-1 leading-none">
-                            {
-                                totaltuturials && totaltuturials?.totalReview[0]?.total
-                            }+ <FaStar size={18} /> <FaStar size={18} /> <FaStar size={18} />
-                        </p>
-
-                        <p className="capitalize">Review Counts</p>
-                    </div>
-                </div>
-                <div className="flex transition hover:-translate-y-1 hover:bg-purple-800 hover:text-white p-4 space-x-4 rounded-lg md:space-x-6 dark:bg-gray-50 bg-base-200 dark:text-gray-800">
-                    <div className="flex justify-center p-2 align-middle rounded-lg sm:p-4 dark:bg-violet-600">
-                        <FaLanguage size={40} color='white' />
-                    </div>
-                    <div className="flex flex-col justify-center align-middle">
-                        <p className="text-3xl font-semibold leading-none">{totaltuturials.totalLanguage}+ </p>
-                        <p className="capitalize">Language Count</p>
-                    </div>
-                </div>
-                <div className="flex transition hover:-translate-y-1 hover:bg-purple-800 hover:text-white p-4 space-x-4 rounded-lg md:space-x-6 dark:bg-gray-50 bg-base-200 dark:text-gray-800">
-                    <div className="flex justify-center p-2 align-middle rounded-lg sm:p-4 dark:bg-violet-600">
-                        <FaUsersGear size={40} color='white' />
-                    </div>
-                    <div className="flex flex-col justify-center align-middle">
-                        <p className="text-3xl font-semibold leading-none">{totaltuturials.usercount}+ </p>
-                        <p className="capitalize">User's Count</p>
-                    </div>
-                </div>
+                ))}
             </div>
         </section>
     );

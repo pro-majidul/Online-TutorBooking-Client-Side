@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import useUsers from '../hooks/useUsers';
 import { toast } from 'react-toastify';
 import useSecureAxios from '../hooks/useSecureAxios';
+import Spinner from '../components/Spinner';
 
 const BookedTutors = () => {
     const { user,loader } = useUsers()
@@ -47,61 +48,51 @@ const BookedTutors = () => {
 
     }
     if (loader) {
-        return <div className='flex items-center justify-center min-h-screen'>
-            <div className="w-16 h-16 border-4 border-dashed rounded-full animate-spin dark:border-violet-600"></div>
-        </div>
+        return <Spinner />
     }
     return (
-        <div className="container max-w-7xl min-h-[calc(100vh-320px)]  p-2 mx-auto sm:p-4 dark:text-gray-800">
-            <div className=" overflow-x-auto pt-28">
-                {
-                    items.length < 1 ? <p className='text-center text-xl md:text-3xl font-bold'>No item Booked yet</p> : <table className="table bg-purple-800">
-
-                    <thead>
-                        <tr className='text-white'>
-
-                            <th>Image</th>
-                            <th>Name</th>
-                            <th>Language</th>
-                            <th>Price</th>
-                            <th>Review</th>
-                        </tr>
-                    </thead>
-                    <tbody className='bg-white'>
-
-
-                        {items && items.map(item => <tr key={item._id}>
-
-                            <td>
-                                <div className="flex items-center gap-3">
-                                    <div className="avatar">
-                                        <div className="mask mask-squircle h-12 w-12">
-                                            <img
-                                                src={item.image}
-                                                alt="Avatar Tailwind CSS Component" />
+        <div className="page-container py-12 sm:py-16">
+            <h1 className="page-title">My Booked Tutors</h1>
+            <p className="page-lead">Tutors you have booked. Leave a review once you have had your lesson.</p>
+            {
+                items.length < 1 ? <p className='mt-12 rounded-3xl border border-dashed border-base-300 p-12 text-center font-display text-xl font-semibold'>No item Booked yet</p> :
+                    <div className="mt-10 overflow-x-auto rounded-2xl border border-base-300">
+                        <table className="table">
+                            <thead className="bg-base-200 text-sm text-base-content/70">
+                                <tr>
+                                    <th>Tutor</th>
+                                    <th>Language</th>
+                                    <th>Price</th>
+                                    <th className="text-right">Review</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {items && items.map(item => <tr key={item._id} className="border-base-300">
+                                    <td>
+                                        <div className="flex items-center gap-3">
+                                            <div className="avatar">
+                                                <div className="h-12 w-12 rounded-xl">
+                                                    <img src={item.image} alt="" />
+                                                </div>
+                                            </div>
+                                            <span className="font-medium">{item.name}</span>
                                         </div>
-                                    </div>
-
-                                </div>
-                            </td>
-                            <td>{item.name}</td>
-                            <td>{item.language}</td>
-                            <td> $ {item.price}</td>
-                            <th onClick={() => handelReview(item.tutorId)}>
-                                <span className="px-3 py-1 cursor-pointer hover:bg-purple-600 font-semibold rounded-md dark:bg-violet-600 dark:text-gray-50">
-                                    <span>Review</span>
-                                </span>
-                            </th>
-                        </tr>)}
-                    </tbody>
-
-                </table>
-                }
-            </div>
+                                    </td>
+                                    <td><span className="badge border-0 bg-primary/10 text-primary">{item.language}</span></td>
+                                    <td className="font-semibold">${item.price}</td>
+                                    <td className="text-right">
+                                        <button type="button" onClick={() => handelReview(item.tutorId)} className="btn btn-sm btn-outline btn-primary">
+                                            Review
+                                        </button>
+                                    </td>
+                                </tr>)}
+                            </tbody>
+                        </table>
+                    </div>
+            }
         </div>
 
     );
 };
 
 export default BookedTutors;
-
