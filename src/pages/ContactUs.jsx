@@ -6,6 +6,13 @@ import emailjs from '@emailjs/browser';
 import toast from 'react-hot-toast';
 import { Fade } from 'react-awesome-reveal';
 import Swal from 'sweetalert2';
+import { Link } from 'react-router-dom';
+import { FiBookOpen, FiLifeBuoy, FiMail, FiPhone, FiSearch, FiSend } from 'react-icons/fi';
+import PageHero from '../components/sections/PageHero';
+import SectionHeading from '../components/sections/SectionHeading';
+import FeatureList from '../components/sections/FeatureList';
+import FAQ from '../components/FAQ';
+import { RevealGroup, RevealItem } from '../components/Reveal';
 
 const ContactUs = () => {
 
@@ -61,11 +68,29 @@ const ContactUs = () => {
         { icon: MdEmail, label: 'majidul123tub@gmail.com', href: 'https://mail.google.com/mail/?view=cm&fs=1&to=majidul123tub@gmail.com', external: true },
     ];
 
+    // Reply times as stated on the Support page
+    const replyTimes = [
+        { icon: FiMail, title: 'Email', text: 'We aim to reply to every email within 24 hours.' },
+        { icon: FiPhone, title: 'Phone', text: 'Call Monday to Friday, 9 AM to 5 PM, for urgent questions.' },
+        { icon: FiSend, title: 'This form', text: 'Messages sent here go straight to our inbox, and you’ll get a reply by email.' },
+    ];
+
+    const shortcuts = [
+        { icon: FiSearch, title: 'Looking for a tutor?', text: 'Browse every tutor, search by name and sort by price.', to: '/find-tutors', cta: 'Find Tutors' },
+        { icon: FiBookOpen, title: 'Want to teach?', text: 'Publish a tutorial with your language, price and description.', to: '/add-tutorial', cta: 'Add a tutorial' },
+        { icon: FiLifeBuoy, title: 'Need help with the site?', text: 'Find support options and send a message to the support team.', to: '/support', cta: 'Visit support' },
+    ];
+
     return (
-        <section id='contact' className="bg-base-200 py-12 sm:py-16">
+        <div className="space-y-20 pb-4 sm:space-y-24">
+        <PageHero
+            title="Contact Us"
+            lead="Questions, feedback or partnership ideas: we’d like to hear from you."
+            crumbs={[{ label: 'Home', to: '/' }, { label: 'Contact Us' }]}
+        />
+        <section id='contact' aria-label="Contact details and form">
             <div className="page-container">
-                <h1 className="page-title">Contact Us</h1>
-                <div className="mt-10 grid gap-10 lg:grid-cols-2 lg:gap-16">
+                <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
                     <Fade direction='up' triggerOnce>
                         <div>
                             <h2 className="font-display text-2xl font-bold sm:text-3xl">Let’s Discuss Your Project</h2>
@@ -106,6 +131,30 @@ const ContactUs = () => {
                 </div>
             </div>
         </section>
+
+        <section aria-labelledby="reply-title" className="page-container">
+            <SectionHeading id="reply-title" title="When to expect a reply" />
+            <FeatureList items={replyTimes} className="mt-8" />
+        </section>
+
+        <section aria-labelledby="shortcut-title" className="page-container">
+            <SectionHeading id="shortcut-title" title="You might not need to write" lead="These pages answer the most common requests." />
+            <RevealGroup className="mt-8 grid gap-4 md:grid-cols-3">
+                {shortcuts.map(({ icon: Icon, title, text, to, cta }) => (
+                    <RevealItem key={title} className="flex flex-col rounded-3xl bg-base-200 p-6">
+                        <span className="grid h-11 w-11 place-items-center rounded-2xl bg-base-100 text-primary">
+                            <Icon size={20} aria-hidden="true" />
+                        </span>
+                        <h3 className="mt-5 font-display text-lg font-semibold">{title}</h3>
+                        <p className="mt-1.5 flex-1 leading-relaxed text-base-content/70">{text}</p>
+                        <Link to={to} className="btn btn-sm mt-5 self-start border-base-300 bg-base-100 hover:border-primary hover:text-primary">{cta}</Link>
+                    </RevealItem>
+                ))}
+            </RevealGroup>
+        </section>
+
+        <FAQ />
+        </div>
     );
 };
 

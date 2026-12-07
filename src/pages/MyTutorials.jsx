@@ -5,6 +5,12 @@ import { Link } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import useSecureAxios from '../hooks/useSecureAxios';
 import Spinner from '../components/Spinner';
+import { FiDollarSign, FiFileText, FiGlobe, FiImage, FiLayers, FiPlus, FiStar } from 'react-icons/fi';
+import PageHero from '../components/sections/PageHero';
+import StatStrip from '../components/sections/StatStrip';
+import SectionHeading from '../components/sections/SectionHeading';
+import FeatureList from '../components/sections/FeatureList';
+import CtaBand from '../components/sections/CtaBand';
 
 const MyTutorials = () => {
     const { user, loader } = useUsers()
@@ -75,12 +81,38 @@ const MyTutorials = () => {
         return <Spinner />
     }
     //  console.log(data);
+
+    // Summary figures derived from the user's own listings
+    const totalReviews = data.reduce((sum, t) => sum + (Number(t.review) || 0), 0);
+    const languagesTaught = new Set(data.map(t => t.language)).size;
+    const prices = data.map(t => Number(t.price)).filter(n => !Number.isNaN(n));
+    const avgPrice = prices.length ? `$${Math.round(prices.reduce((a, b) => a + b, 0) / prices.length)}` : '–';
+
+    const tips = [
+        { icon: FiImage, title: 'Use a clear photo', text: 'Your photo is the first thing learners see on the tutor card. A bright, friendly headshot works best.' },
+        { icon: FiFileText, title: 'Write a useful description', text: 'Only the first lines show on the card. Open with who you teach and how your lessons work.' },
+        { icon: FiDollarSign, title: 'Check your price', text: 'Learners can sort by price. Compare similar tutors in Find Tutors before you set yours.' },
+    ];
+
     return (
-        <div className='page-container py-12 sm:py-16'>
-            <h1 className="page-title">My Tutorials</h1>
-            <p className="page-lead">Tutorials you have published. Update the details or remove a listing.</p>
+        <div className='space-y-20 pb-4 sm:space-y-24'>
+            <PageHero
+                title="My Tutorials"
+                lead="Tutorials you have published. Update the details or remove a listing."
+                crumbs={[{ label: 'Home', to: '/' }, { label: 'My Tutorials' }]}
+                aside={<Link to='/add-tutorial' className='btn btn-primary'><FiPlus aria-hidden="true" /> Add Tutorials</Link>}
+            >
+                <StatStrip items={[
+                    { icon: FiLayers, label: 'Tutorials', value: data.length },
+                    { icon: FiGlobe, label: 'Languages', value: languagesTaught },
+                    { icon: FiDollarSign, label: 'Average price', value: avgPrice },
+                    { icon: FiStar, label: 'Reviews received', value: totalReviews },
+                ]} />
+            </PageHero>
+
+            <section aria-label="Your tutorials" className='page-container'>
             {
-                data.length > 0 ? <div className='mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3'>
+                data.length > 0 ? <div className='grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3'>
                     {data.map(items => <article key={items._id} className="flex flex-col overflow-hidden rounded-2xl border border-base-300 bg-base-100">
                         <div className="relative aspect-[4/3] bg-base-200">
                             <img
@@ -107,11 +139,26 @@ const MyTutorials = () => {
                             </div>
                         </div>
                     </article>)}
-                </div> : <div className='mt-12 rounded-3xl border border-dashed border-base-300 p-12 text-center'>
+                </div> : <div className='rounded-3xl border border-dashed border-base-300 p-12 text-center'>
                     <p className='font-display text-xl font-semibold'>You haven’t added any tutorials yet</p>
                     <Link to='/add-tutorial' className='btn btn-primary mt-6'>Add Tutorials</Link>
                 </div>
             }
+            </section>
+
+            <section aria-labelledby="tips-title" className="page-container">
+                <SectionHeading id="tips-title" title="Make your listing stand out" lead="Small changes that help learners choose you." />
+                <FeatureList items={tips} className="mt-8" />
+            </section>
+
+            <CtaBand
+                title="Teach another language?"
+                text="Each tutorial covers one language. Add a new one for every language you teach."
+                actions={[
+                    { label: 'Add Tutorials', to: '/add-tutorial', primary: true },
+                    { label: 'See how you compare', to: '/find-tutors' },
+                ]}
+            />
         </div>
     );
 };

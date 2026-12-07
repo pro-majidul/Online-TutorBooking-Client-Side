@@ -2,6 +2,7 @@ import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import signUpImg from '../assets/login.json'
 import Lottie from 'lottie-react';
+import AccountBenefits from '../components/sections/AccountBenefits';
 import useUsers from '../hooks/useUsers';
 import { toast } from 'react-toastify';
 
@@ -52,6 +53,7 @@ const SignUp = () => {
     };
 
     return (
+        <>
         <div className='page-container grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-2'>
             <div className="hidden rounded-[2rem] bg-base-200 p-8 lg:block">
                 <Lottie animationData={signUpImg}></Lottie>
@@ -83,6 +85,8 @@ const SignUp = () => {
                 </p>
             </div>
         </div>
+        <AccountBenefits />
+        </>
     );
 };
 

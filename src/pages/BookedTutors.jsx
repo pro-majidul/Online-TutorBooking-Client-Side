@@ -3,6 +3,13 @@ import useUsers from '../hooks/useUsers';
 import { toast } from 'react-toastify';
 import useSecureAxios from '../hooks/useSecureAxios';
 import Spinner from '../components/Spinner';
+import { Link } from 'react-router-dom';
+import { FiBookOpen, FiCalendar, FiDollarSign, FiGlobe, FiStar, FiTrendingUp, FiUsers } from 'react-icons/fi';
+import PageHero from '../components/sections/PageHero';
+import StatStrip from '../components/sections/StatStrip';
+import SectionHeading from '../components/sections/SectionHeading';
+import FeatureList from '../components/sections/FeatureList';
+import LanguageChips from '../components/sections/LanguageChips';
 
 const BookedTutors = () => {
     const { user,loader } = useUsers()
@@ -50,13 +57,39 @@ const BookedTutors = () => {
     if (loader) {
         return <Spinner />
     }
+    // Summary figures derived from the user's bookings
+    const languagesCount = new Set(items.map(i => i.language)).size;
+    const totalPrice = items.reduce((sum, i) => sum + (Number(i.price) || 0), 0);
+    const tutorCount = new Set(items.map(i => i.tutorId)).size;
+
+    const reviewSteps = [
+        { icon: FiBookOpen, title: 'Take your lesson', text: 'Learn with the tutor you booked at a time that suits you both.' },
+        { icon: FiStar, title: 'Press Review', text: 'Come back to this page and press Review next to that tutor.' },
+        { icon: FiTrendingUp, title: 'Help other learners', text: 'Each review adds to the tutor’s review count, which learners see on every tutor card.' },
+    ];
+
     return (
-        <div className="page-container py-12 sm:py-16">
-            <h1 className="page-title">My Booked Tutors</h1>
-            <p className="page-lead">Tutors you have booked. Leave a review once you have had your lesson.</p>
+        <div className="space-y-20 pb-4 sm:space-y-24">
+            <PageHero
+                title="My Booked Tutors"
+                lead="Tutors you have booked. Leave a review once you have had your lesson."
+                crumbs={[{ label: 'Home', to: '/' }, { label: 'My Booked Tutors' }]}
+            >
+                <StatStrip items={[
+                    { icon: FiCalendar, label: 'Bookings', value: items.length },
+                    { icon: FiUsers, label: 'Tutors', value: tutorCount },
+                    { icon: FiGlobe, label: 'Languages', value: languagesCount },
+                    { icon: FiDollarSign, label: 'Total price', value: `$${totalPrice}` },
+                ]} />
+            </PageHero>
+
+            <section aria-label="Your bookings" className="page-container">
             {
-                items.length < 1 ? <p className='mt-12 rounded-3xl border border-dashed border-base-300 p-12 text-center font-display text-xl font-semibold'>No item Booked yet</p> :
-                    <div className="mt-10 overflow-x-auto rounded-2xl border border-base-300">
+                items.length < 1 ? <div className='rounded-3xl border border-dashed border-base-300 p-12 text-center'>
+                    <p className='font-display text-xl font-semibold'>No item Booked yet</p>
+                    <Link to='/find-tutors' className='btn btn-primary mt-6'>Find Tutors</Link>
+                </div> :
+                    <div className="overflow-x-auto rounded-2xl border border-base-300">
                         <table className="table">
                             <thead className="bg-base-200 text-sm text-base-content/70">
                                 <tr>
@@ -90,6 +123,22 @@ const BookedTutors = () => {
                         </table>
                     </div>
             }
+            </section>
+
+            <section aria-labelledby="reviews-how" className="page-container">
+                <SectionHeading id="reviews-how" title="How reviews work" lead="Your reviews help other learners pick the right tutor." />
+                <FeatureList items={reviewSteps} numbered className="mt-8" />
+            </section>
+
+            <section aria-labelledby="book-more" className="page-container">
+                <SectionHeading
+                    id="book-more"
+                    title="Book another tutor"
+                    lead="Practise with more than one tutor, or start a new language."
+                    action={<Link to="/find-tutors" className="btn btn-primary">Find Tutors</Link>}
+                />
+                <LanguageChips className="mt-8" />
+            </section>
         </div>
 
     );

@@ -79,7 +79,7 @@ const FaqItem = ({ item, open, onToggle, id }) => {
     );
 };
 
-const FAQ = () => {
+const FAQ = ({ showSupport = true }) => {
     const [openIndex, setOpenIndex] = useState(0);
     const baseId = useId();
 
@@ -91,14 +91,14 @@ const FAQ = () => {
                     Quick answers about accounts, booking and tutors.
                 </p>
 
-                <div className="mt-8 max-w-sm rounded-3xl bg-base-200 p-6">
+                {showSupport && <div className="mt-8 max-w-sm rounded-3xl bg-base-200 p-6">
                     <span className="grid h-11 w-11 place-items-center rounded-2xl bg-base-100 text-primary">
                         <FiMessageCircle size={20} aria-hidden="true" />
                     </span>
                     <p className="mt-4 font-display text-lg font-semibold">Still have a question?</p>
                     <p className="mt-1 text-sm leading-relaxed text-base-content/65">Our support team replies within 24 hours.</p>
                     <Link to="/support" className="btn btn-primary btn-sm mt-5">Visit support</Link>
-                </div>
+                </div>}
             </Reveal>
 
             <RevealGroup className="space-y-3" stagger={0.08}>

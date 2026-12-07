@@ -4,6 +4,7 @@ import useUsers from '../hooks/useUsers';
 import { toast } from 'react-toastify';
 import loginImg from '../assets/SignUp.json'
 import Lottie from 'lottie-react';
+import AccountBenefits from '../components/sections/AccountBenefits';
 const Login = () => {
     const { setUser, googleLogin, loginUser } = useUsers();
     const location = useLocation()
@@ -63,6 +64,7 @@ const Login = () => {
     }
 
     return (
+        <>
         <div className='page-container grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-2'>
             <div className="panel mx-auto w-full max-w-md">
                 <h1 className="font-display text-3xl font-bold">Login to your account</h1>
@@ -98,6 +100,8 @@ const Login = () => {
                 <Lottie animationData={loginImg}></Lottie>
             </div>
         </div>
+        <AccountBenefits />
+        </>
     );
 };
 

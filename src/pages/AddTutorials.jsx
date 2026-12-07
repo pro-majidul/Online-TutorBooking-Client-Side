@@ -1,15 +1,24 @@
-import React from 'react';
+import React, { useState } from 'react';
 import useUsers from '../hooks/useUsers';
 import { toast } from 'react-toastify';
 import { useNavigate } from 'react-router-dom';
 // import axios from 'axios';
 import useSecureAxios from '../hooks/useSecureAxios';
 import Spinner from '../components/Spinner';
+import { FiDollarSign, FiEdit3, FiEye, FiFileText, FiImage, FiSearch } from 'react-icons/fi';
+import PageHero from '../components/sections/PageHero';
+import SectionHeading from '../components/sections/SectionHeading';
+import FeatureList from '../components/sections/FeatureList';
+import TutorPreview from '../components/sections/TutorPreview';
+import { Reveal } from '../components/Reveal';
 
 const AddTutorials = () => {
     const { user,loader } = useUsers()
     const navigate = useNavigate()
     const axiosSecure = useSecureAxios()
+    // Mirrors the form fields for the live preview only; submission still reads the form directly
+    const [preview, setPreview] = useState({})
+
     const handelAddTutorials = e => {
         e.preventDefault();
         const form = new FormData(e.target)
@@ -27,16 +36,37 @@ const AddTutorials = () => {
             })
 
     }
+
+    const handlePreview = e => {
+        setPreview(Object.fromEntries(new FormData(e.currentTarget).entries()))
+    }
+
     if (loader) {
         return <Spinner />
     }
-    return (
-        <div className="bg-base-200 py-12 sm:py-16">
-            <div className='page-container max-w-4xl'>
-                <h1 className="page-title">Add Tutorials</h1>
-                <p className="page-lead">Publish a tutorial so learners can find and book you.</p>
 
-                <form onSubmit={handelAddTutorials} className="panel mt-8">
+    const tips = [
+        { icon: FiImage, title: 'Use a clear photo', text: 'Paste a direct link to a bright, friendly photo. It fills the top of your tutor card.' },
+        { icon: FiFileText, title: 'Lead with what matters', text: 'The card shows the first three lines of your description. Say who you teach and how.' },
+        { icon: FiDollarSign, title: 'Price with care', text: 'Learners can sort tutors by price. Check similar tutors in Find Tutors first.' },
+    ];
+
+    const nextSteps = [
+        { icon: FiSearch, title: 'You appear in Find Tutors', text: 'Your tutorial is listed straight away, and on the page for its language.' },
+        { icon: FiEye, title: 'Learners book you', text: 'Learners open your profile, read your description and press Book.' },
+        { icon: FiEdit3, title: 'Manage it any time', text: 'Update or delete your tutorial from My Tutorials whenever you need to.' },
+    ];
+
+    return (
+        <div className="space-y-20 pb-4 sm:space-y-24">
+            <PageHero
+                title="Add Tutorials"
+                lead="Publish a tutorial so learners can find and book you."
+                crumbs={[{ label: 'Home', to: '/' }, { label: 'Add Tutorials' }]}
+            />
+
+            <section aria-label="Tutorial details" className='page-container grid gap-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]'>
+                <form onSubmit={handelAddTutorials} onChange={handlePreview} className="panel relative bg-base-100 shadow-[0_30px_70px_-50px_rgba(28,27,58,0.5)]">
                     <div className="grid gap-6 md:grid-cols-2">
                         <div>
                             <label htmlFor="name" className="field-label">Name</label>
@@ -82,7 +112,29 @@ const AddTutorials = () => {
                     </div>
 
                 </form>
-            </div>
+
+                <Reveal as="aside" className="lg:sticky lg:top-24 lg:self-start">
+                    <h2 className="font-display text-lg font-semibold">Live preview</h2>
+                    <p className="mb-4 mt-1 text-sm text-base-content/60">How your card will look in Find Tutors.</p>
+                    <TutorPreview
+                        name={user?.displayName}
+                        language={preview.language}
+                        price={preview.price}
+                        photo={preview.photo}
+                        description={preview.description}
+                    />
+                </Reveal>
+            </section>
+
+            <section aria-labelledby="tips-title" className="page-container">
+                <SectionHeading id="tips-title" title="Tips for a great listing" lead="A few details make a big difference to learners." />
+                <FeatureList items={tips} className="mt-8" />
+            </section>
+
+            <section aria-labelledby="next-title" className="page-container">
+                <SectionHeading id="next-title" title="What happens after you publish" />
+                <FeatureList items={nextSteps} numbered className="mt-8" />
+            </section>
         </div>
     );
 };

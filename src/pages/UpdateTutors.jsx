@@ -4,6 +4,8 @@ import { toast } from 'react-toastify';
 import useSecureAxios from '../hooks/useSecureAxios';
 import useUsers from '../hooks/useUsers';
 import Spinner from '../components/Spinner';
+import PageHero from '../components/sections/PageHero';
+import TutorPreview from '../components/sections/TutorPreview';
 // import axios from 'axios';
 
 const UpdateTutors = () => {
@@ -14,6 +16,8 @@ const UpdateTutors = () => {
     const secureAxios = useSecureAxios()
     const { user } = useUsers()
     const { name, email, language, price, description, photo, review } = data || {}
+    // Unsaved edits, for the live preview only; submission still reads the form directly
+    const [edits, setEdits] = useState({})
 
     useEffect(() => {
         const fetchData = async () => {
@@ -77,12 +81,18 @@ const UpdateTutors = () => {
 
     return (
 
-        <div className='bg-base-200 py-12 sm:py-16'>
-            <div className='page-container max-w-4xl'>
-                <h1 className="page-title">Update Tutorial</h1>
-                <p className="page-lead">Change the details of your tutorial and save.</p>
-
-                <form onSubmit={handelUpdate} className="panel mt-8">
+        <div className='space-y-12 pb-4'>
+            <PageHero
+                title="Update Tutorial"
+                lead="Change the details of your tutorial and save."
+                crumbs={[{ label: 'Home', to: '/' }, { label: 'My Tutorials', to: '/my-tutorial' }, { label: 'Update Tutorial' }]}
+            />
+            <div className='page-container grid gap-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]'>
+                <form
+                    onSubmit={handelUpdate}
+                    onChange={e => setEdits(Object.fromEntries(new FormData(e.currentTarget).entries()))}
+                    className="panel"
+                >
                     <div className="grid gap-6 md:grid-cols-2">
                         <div>
                             <label htmlFor="name" className="field-label">Name</label>
@@ -132,6 +142,19 @@ const UpdateTutors = () => {
                     </div>
 
                 </form>
+
+                <aside className="lg:sticky lg:top-24 lg:self-start">
+                    <h2 className="font-display text-lg font-semibold">Live preview</h2>
+                    <p className="mb-4 mt-1 text-sm text-base-content/60">How your card will look in Find Tutors.</p>
+                    <TutorPreview
+                        name={name}
+                        language={edits.language ?? language}
+                        price={edits.price ?? price}
+                        photo={edits.photo ?? photo}
+                        description={edits.description ?? description}
+                        review={review}
+                    />
+                </aside>
             </div>
         </div>
 
